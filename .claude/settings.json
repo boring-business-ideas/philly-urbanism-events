@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dry-run)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run dev)",
+      "Bash(npm run og-image)",
+      "Bash(npm ci)"
+    ],
+    "ask": [
+      "Bash(npm run sync)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.production)",
+      "Read(./.env.development)",
+      "Read(./service-account*.json)",
+      "Read(**/*.json.key)",
+      "Read(./philly-urbanism-events-*.json)"
+    ]
+  }
+}
