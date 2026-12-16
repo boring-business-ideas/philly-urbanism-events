@@ -9,7 +9,7 @@ How to run the sync and the site on your own computer. For how the project fits 
 - Optional: access to the group's Google Cloud project, if you need to work with the real calendars. Everything else works without it.
 
 ```bash
-git clone https://github.com/bobbins-and-feet/philly-urbanism-events.git
+git clone https://github.com/boring-business-ideas/philly-urbanism-events.git
 ```
 
 ```bash

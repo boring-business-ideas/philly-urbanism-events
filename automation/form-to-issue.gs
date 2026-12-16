@@ -15,7 +15,7 @@
  * It only says whether one was given; it stays in the form's responses.
  */
 
-const REPO = "bobbins-and-feet/philly-urbanism-events";
+const REPO = "boring-business-ideas/philly-urbanism-events";
 const LABEL = "calendar-submission";
 const MAX_ANSWER_LENGTH = 1000;
 

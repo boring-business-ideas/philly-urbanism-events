@@ -2,6 +2,8 @@
 
 A daily Vercel cron job pulls events from Philadelphia urbanist groups' and agencies' websites into four public Google Calendars. The site at phillyurbanismevents.com offers subscribe links and custom `/feed.ics` feeds.
 
+This file also guides the submission agent that CI runs.
+
 ## Where to read first
 
 - Before adding, fixing, moving or removing a source, read the README's "Add a source" and "Known fragile spots" sections, and copy the adapter in `src/sources/` closest to the site's format.
@@ -25,8 +27,9 @@ A daily Vercel cron job pulls events from Philadelphia urbanist groups' and agen
 - `npm run typecheck` passes.
 - For a source change, `npm run dry-run` shows the source fetching without errors, with sensible titles, Philadelphia times, locations and links.
 
+Once these pass, push straight to `main`; it deploys to production on Vercel.
+
 ## Ask first
 
 - `npm run sync`: it writes to the live public calendars people subscribe to. Run `npm run dry-run` first.
-- Pushing to `main`: it deploys to production on Vercel.
 - Changing `.github/workflows/`, `automation/`, `vercel.json` (the cron schedule), or anything to do with keys and secrets.

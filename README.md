@@ -32,7 +32,7 @@ Rules the sync follows:
 
 | What | Where | Notes |
 |---|---|---|
-| Code | [github.com/bobbins-and-feet/philly-urbanism-events](https://github.com/bobbins-and-feet/philly-urbanism-events) | Public, MIT licensed. Pushing to `main` deploys. |
+| Code | [github.com/boring-business-ideas/philly-urbanism-events](https://github.com/boring-business-ideas/philly-urbanism-events) | Public, MIT licensed. Pushing to `main` deploys. |
 | Website and daily sync | Vercel project `philly-urbanism-events` (team "Helen Holmes' projects", Hobby plan) | Settings, logs and cron history are in the Vercel dashboard. |
 | Domain | `phillyurbanismevents.com`, registered at Namecheap | DNS in Namecheap's **Advanced DNS**: an A record for `@` to `76.76.21.21` and a CNAME for `www` to `cname.vercel-dns.com`. In Vercel, `www` redirects to the main domain. Keep `philly-urbanism-events.vercel.app` working too; some early subscriptions use it. |
 | The four calendars | The group's shared Google account | IDs are in `src/categories.ts`. |
@@ -119,7 +119,7 @@ To change who reviews the pull requests, edit `REVIEWER` in the workflow.
 - **Form script:** in the form, open **⋮ → Apps Script**, paste in `automation/form-to-issue.gs`, add a `GITHUB_TOKEN` script property, and run `installTrigger()` once. The token should be a fine-grained GitHub token for this repo only, with **Issues: Read and write**. Fine-grained tokens expire, so renew it when GitHub emails you.
 - **Claude:** add a `CLAUDE_CODE_OAUTH_TOKEN` repository secret (from `claude setup-token`), or an `ANTHROPIC_API_KEY` secret. Each submission uses a little of that account's usage.
 - **Discord (optional):** in the Discord server, go to **Server Settings → Integrations → Webhooks → New Webhook**, pick the channel and copy the webhook URL. Save it as a `DISCORD_WEBHOOK_URL` repository secret. To be @-mentioned, turn on Discord's **Developer Mode** (Settings → Advanced), right-click your name, choose **Copy User ID**, and save it as a `DISCORD_USER_ID` repository *variable*.
-- **GitHub:** turn on **Allow GitHub Actions to create and approve pull requests** in the bobbins-and-feet organization's **Settings → Actions → General**, then in this repo's. Make sure the `calendar-submission` label exists.
+- **GitHub:** turn on **Allow GitHub Actions to create and approve pull requests** in the boring-business-ideas organization's **Settings → Actions → General**, then in this repo's. Make sure the `calendar-submission` label exists.
 
 ### Add a source
 
@@ -174,7 +174,7 @@ Set a new random value (`openssl rand -hex 32`) in Vercel's environment variable
 
 To give the project to a new maintainer:
 
-- [ ] **GitHub:** make them an owner of the repo, or of the `bobbins-and-feet` org.
+- [ ] **GitHub:** make them an owner of the repo, or of the `boring-business-ideas` org.
 - [ ] **Domain:** transfer `phillyurbanismevents.com` to their Namecheap account (or another registrar), keeping the DNS records above, and make sure auto-renew is on.
 - [ ] **Vercel:** Hobby projects can't be shared. Either transfer the project to their account (**Settings → Advanced → Transfer**), or move it to a team on a paid plan. Bring the two environment variables along, and check the cron job is listed afterwards.
 - [ ] **Google:** pass on access to the group's shared Google account, including its recovery phone and email. Or add their own account as an Owner of the Cloud project, and with "Make changes and manage sharing" on each of the four calendars and the form.
